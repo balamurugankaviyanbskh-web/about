@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About Kaviyan B — Aizx | Freelance Website Designer & Developer</title>
+<meta name="description" content="Meet Kaviyan B, the freelance web designer & developer behind Aizx — an ECE (Avionics) student building fast, clean, single-file websites for small businesses and personal brands." />
+<meta name="keywords" content="Kaviyan B, Aizx, about, freelance web developer, website designer" />
+<meta property="og:title" content="About Kaviyan B — Aizx" />
+<meta property="og:description" content="ECE (Avionics) student, freelance photo editor & web developer. The story behind Aizx." />
+<meta property="og:type" content="website" />
+<meta name="robots" content="index, follow" />
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { brand: '#FE4C00', 'brand-dark': '#CC0000' },
+        fontFamily: {
+          grotesk: ['"Space Grotesk"', 'sans-serif'],
+          mono: ['"Space Mono"', 'monospace'],
+          inter: ['Inter', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background: #000; color: #fff; font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden; transition: background 0.3s ease, color 0.3s ease;
+  }
+  ::selection { background: #27272a; color: #fff; }
+  .font-pixel { font-family: 'Space Mono', monospace; letter-spacing: 0.05em; }
+  .no-underline { text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #FE4C00; outline-offset: 4px; border-radius: 4px; }
+
+  /* Fade up on scroll */
+  .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+  .fade-up.is-visible { opacity: 1; transform: translateY(0); }
+
+  /* Card hover */
+  .hover-card { transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.35s; }
+  @media (hover: hover) and (pointer: fine) {
+    .hover-card:hover { transform: translateY(-4px); border-color: rgba(254,76,0,0.4); }
+  }
+  /* Make links/buttons feel instant on touch instead of waiting on a hover state */
+  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+  /* Header blur */
+  .header-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+  /* Hamburger */
+  .hamburger span { display: block; width: 22px; height: 2px; background: currentColor; margin: 5px 0; transition: transform 0.3s, opacity 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Pulse glow */
+  @keyframes pulseGlow { 0%,100%{box-shadow:0 0 60px rgba(254,76,0,.3);} 50%{box-shadow:0 0 100px rgba(254,76,0,.6);} }
+  .pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+  @keyframes spinSlow { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  .spin-slow { animation: spinSlow 24s linear infinite; }
+
+  /* Scroll progress bar */
+  #scrollProgress { position: fixed; top: 0; left: 0; height: 3px; background: #FE4C00; width: 0%; z-index: 100; transition: width 0.1s ease; }
+
+  /* Back to top */
+  #backToTop { position: fixed; bottom: 24px; right: 24px; z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease; transform: translateY(10px); }
+  #backToTop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+  /* WhatsApp float */
+  #waFloat { position: fixed; bottom: 24px; left: 24px; z-index: 60; }
+
+  /* Loader */
+  #pageLoader { position: fixed; inset: 0; z-index: 200; background: #000; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease, visibility 0.5s ease; }
+  #pageLoader.hide { opacity: 0; visibility: hidden; }
+  .loader-ring { width: 48px; height: 48px; border: 3px solid #27272a; border-top-color: #FE4C00; border-radius: 50%; animation: spinSlow 1s linear infinite; }
+
+  /* ---- LIGHT MODE (bulk override via attribute wildcard selectors) ---- */
+  body.light-theme { background: #fafafa; color: #18181b; }
+  body.light-theme [class*="bg-black"] { background-color: #fafafa !important; }
+  body.light-theme [class*="bg-zinc-9"],
+  body.light-theme [class*="bg-zinc-950"] { background-color: #f4f4f5 !important; }
+  body.light-theme [class*="text-white"] { color: #18181b !important; }
+  body.light-theme [class*="text-zinc-3"],
+  body.light-theme [class*="text-zinc-4"] { color: #52525b !important; }
+  body.light-theme [class*="text-zinc-5"],
+  body.light-theme [class*="text-zinc-6"] { color: #71717a !important; }
+  body.light-theme [class*="border-zinc"],
+  body.light-theme [class*="border-white/10"] { border-color: #e4e4e7 !important; }
+  body.light-theme .header-blur { background-color: rgba(255,255,255,0.75) !important; }
+</style>
+</head>
+<body class="bg-black antialiased text-white font-inter selection:bg-zinc-800 selection:text-white">
+
+<!-- Page loader -->
+<div id="pageLoader"><div class="loader-ring"></div></div>
+
+<!-- Scroll progress bar -->
+<div id="scrollProgress"></div>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="fixed top-0 left-0 right-0 z-50 header-blur bg-black/60 border-b border-zinc-900/60">
+  <div class="max-w-7xl mx-auto h-20 px-6 lg:px-8 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 no-underline">
+      <span class="w-9 h-9 rounded-lg bg-brand flex items-center justify-center font-grotesk font-bold text-white">A</span>
+      <span class="font-grotesk font-medium text-xl tracking-tight">Aizx</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-8">
+      <a href="index.html" class="text-sm text-zinc-300 hover:text-white transition no-underline">Home</a>
+      <a href="about.html" class="text-sm text-white transition no-underline">About</a>
+      <a href="index.html#services" class="text-sm text-zinc-300 hover:text-white transition no-underline">Services</a>
+      <a href="index.html#portfolio" class="text-sm text-zinc-300 hover:text-white transition no-underline">Portfolio</a>
+      <a href="index.html#contact" class="text-sm text-zinc-300 hover:text-white transition no-underline">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <!-- Dark/Light toggle -->
+      <button id="themeToggle" aria-label="Toggle theme" class="w-10 h-10 rounded-full border border-zinc-800 flex items-center justify-center hover:border-brand transition">
+        <svg id="iconMoon" class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 10.5A7 7 0 018.2 3 7 7 0 1017 10.5z"/></svg>
+        <svg id="iconSun" class="w-4 h-4 hidden" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="4"/><path d="M10 1v2M10 17v2M19 10h-2M3 10H1M16.5 3.5l-1.4 1.4M4.9 15.1l-1.4 1.4M16.5 16.5l-1.4-1.4M4.9 4.9L3.5 3.5" stroke-linecap="round"/></svg>
+      </button>
+      <a href="index.html#contact" class="hidden lg:inline-flex items-center gap-2 bg-brand hover:bg-brand-dark transition text-white text-sm font-medium px-6 py-3 rounded-full no-underline">
+        Hire Me
+      </a>
+      <button id="hamburger" class="hamburger lg:hidden" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="lg:hidden hidden bg-black/95 border-t border-zinc-900">
+    <div class="px-6 py-6 space-y-4">
+      <a href="index.html" class="block text-zinc-300 hover:text-brand no-underline">Home</a>
+      <a href="about.html" class="block text-brand no-underline">About</a>
+      <a href="index.html#services" class="block text-zinc-300 hover:text-brand no-underline">Services</a>
+      <a href="index.html#portfolio" class="block text-zinc-300 hover:text-brand no-underline">Portfolio</a>
+      <a href="index.html#contact" class="block text-zinc-300 hover:text-brand no-underline">Contact</a>
+      <a href="index.html#contact" class="block bg-brand text-white text-center px-6 py-3 rounded-full no-underline">Hire Me</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ABOUT HERO ============ -->
+<section class="relative pt-40 pb-20 px-6 lg:px-8 border-b border-zinc-900">
+  <div class="max-w-5xl mx-auto fade-up">
+    <p class="text-xs font-pixel uppercase tracking-widest text-brand mb-6">// Full Story</p>
+    <h1 class="font-grotesk font-medium text-4xl md:text-6xl tracking-tight mb-6">Kaviyan B</h1>
+    <p class="max-w-2xl text-lg text-zinc-400 font-light leading-relaxed">
+      The person behind Aizx — designer, developer, and student, building things that work and look right.
+    </p>
+  </div>
+</section>
+
+<!-- ============ FULL ABOUT ============ -->
+<section class="relative py-24 md:py-32 px-6 lg:px-8 border-b border-zinc-900">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid lg:grid-cols-3 gap-10 items-start">
+      <div class="lg:col-span-2 fade-up">
+        <p class="text-lg text-zinc-300 font-light leading-relaxed mb-6">
+          ECE (Avionics) Student @ RGNAU · Intellipaat Learning &amp; Skill Development Program (Mentored by IIT Experts) · Freelance Photo Editor &amp; Web Developer
+        </p>
+        <p class="text-zinc-400 font-light leading-relaxed mb-6">
+          I'm an ECE (Avionics) student at Rajiv Gandhi National Aviation University, building a strong foundation in electronics and communication engineering. I'm also part of the Intellipaat Learning & Skill Development Program, mentored by IIT experts, and preparing for GATE ECE 2028.
+        </p>
+        <p class="text-zinc-400 font-light leading-relaxed mb-6">
+          Alongside academics, I work as a freelance photo editor and web developer — building single-file HTML/CSS/JS websites for small businesses and personal projects. Always open to freelance work, collaborations, and opportunities to learn across aviation, electronics, and creative fields.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <span class="border border-zinc-800 bg-zinc-900/60 rounded-full px-4 py-2 text-xs font-pixel uppercase tracking-widest text-zinc-300">Avionics</span>
+          <span class="border border-zinc-800 bg-zinc-900/60 rounded-full px-4 py-2 text-xs font-pixel uppercase tracking-widest text-zinc-300">Digital Photography</span>
+          <span class="border border-zinc-800 bg-zinc-900/60 rounded-full px-4 py-2 text-xs font-pixel uppercase tracking-widest text-zinc-300">Freelancing</span>
+        </div>
+
+        <div class="mt-12">
+          <a href="index.html#contact" class="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark transition text-white font-medium px-8 py-4 rounded-full no-underline">
+            Hire Me
+            <svg class="w-4 h-4" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="fade-up bg-zinc-900/40 backdrop-blur-md border border-white/10 rounded-3xl p-8 space-y-6">
+        <div>
+          <p class="text-xs font-pixel uppercase tracking-widest text-zinc-500 mb-2">Education</p>
+          <p class="text-white font-medium">Rajiv Gandhi National Aviation University (RGNAU)</p>
+          <p class="text-zinc-500 text-sm">2025</p>
+        </div>
+        <div>
+          <p class="text-xs font-pixel uppercase tracking-widest text-zinc-500 mb-2">Location</p>
+          <p class="text-white font-medium">Greater Lucknow Area</p>
+        </div>
+        <div>
+          <p class="text-xs font-pixel uppercase tracking-widest text-zinc-500 mb-2">Contact</p>
+          <a href="tel:9384913032" class="block text-zinc-300 hover:text-brand no-underline">9384913032</a>
+          <a href="mailto:balamurugankaviyanbskh@gmail.com" class="block text-zinc-300 hover:text-brand no-underline break-all">balamurugankaviyanbskh@gmail.com</a>
+          <a href="https://www.linkedin.com/in/kaviyan-bb09163388" target="_blank" rel="noopener" class="block text-zinc-300 hover:text-brand no-underline">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BACK TO WORK CTA ============ -->
+<section class="relative py-20 px-6 lg:px-8 text-center">
+  <div class="max-w-2xl mx-auto fade-up">
+    <p class="text-zinc-400 font-light mb-6">Want to see what I've built, or start a project of your own?</p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="index.html#portfolio" class="inline-flex items-center justify-center gap-2 border border-zinc-700 hover:border-brand transition text-white font-medium px-7 py-3.5 rounded-full no-underline">
+        View Portfolio
+      </a>
+      <a href="index.html#contact" class="inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark transition text-white font-medium px-7 py-3.5 rounded-full no-underline">
+        Get in Touch
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative bg-black border-t border-zinc-900 px-6 lg:px-8 py-16">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-12 mb-14">
+      <div class="md:col-span-2">
+        <a href="index.html" class="flex items-center gap-2 no-underline mb-4">
+          <span class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center font-grotesk font-bold text-white text-sm">A</span>
+          <span class="font-grotesk font-medium text-lg">Aizx</span>
+        </a>
+        <p class="text-zinc-500 font-light max-w-sm mb-6">Freelance website design & development by Kaviyan B. Fast, clean, single-file builds.</p>
+        <!-- Newsletter -->
+        <form action="https://formspree.io/f/xwvdplkk" method="POST" class="flex gap-2 max-w-sm">
+          <input type="email" name="newsletter_email" placeholder="Your email" required class="flex-1 bg-zinc-900/60 border border-zinc-800 focus:border-brand rounded-full px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition">
+          <button type="submit" class="bg-brand hover:bg-brand-dark transition text-white text-sm font-medium px-5 py-2.5 rounded-full whitespace-nowrap">Subscribe</button>
+        </form>
+        <div class="flex gap-4 mt-6">
+          <a href="https://www.linkedin.com/in/kaviyan-bb09163388" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-9 h-9 rounded-full border border-zinc-800 hover:border-brand flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.9c0-1.4 0-3.2-1.95-3.2s-2.25 1.5-2.25 3.1V21H9z"/></svg>
+          </a>
+          <a href="mailto:balamurugankaviyanbskh@gmail.com" aria-label="Email" class="w-9 h-9 rounded-full border border-zinc-800 hover:border-brand flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M2 5h16v10H2z" stroke="currentColor" stroke-width="1.2"/><path d="M2 5l8 6 8-6" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+          <a href="https://wa.me/919384913032" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-zinc-800 hover:border-brand flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="font-pixel text-xs uppercase tracking-widest text-zinc-500 mb-4">Quick Links</p>
+        <ul class="space-y-3 text-sm text-zinc-400">
+          <li><a href="index.html" class="hover:text-brand no-underline">Home</a></li>
+          <li><a href="about.html" class="hover:text-brand no-underline">About</a></li>
+          <li><a href="index.html#portfolio" class="hover:text-brand no-underline">Portfolio</a></li>
+          <li><a href="index.html#contact" class="hover:text-brand no-underline">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-pixel text-xs uppercase tracking-widest text-zinc-500 mb-4">Services</p>
+        <ul class="space-y-3 text-sm text-zinc-400">
+          <li><a href="index.html#services" class="hover:text-brand no-underline">Website Design</a></li>
+          <li><a href="index.html#services" class="hover:text-brand no-underline">Development</a></li>
+          <li><a href="index.html#services" class="hover:text-brand no-underline">Landing Pages</a></li>
+          <li><a href="index.html#services" class="hover:text-brand no-underline">SEO Optimization</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-zinc-900 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs font-pixel uppercase tracking-widest text-zinc-600">© 2026 Aizx — Kaviyan B</p>
+      <div class="flex gap-6 text-xs font-pixel uppercase tracking-widest text-zinc-600">
+        <a href="#" class="hover:text-brand no-underline">Privacy Policy</a>
+        <a href="#" class="hover:text-brand no-underline">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="backToTop" aria-label="Back to top" class="w-12 h-12 rounded-full bg-brand hover:bg-brand-dark transition text-white flex items-center justify-center shadow-lg">
+  <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none"><path d="M10 15V5M5 10l5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<!-- WhatsApp float -->
+<a id="waFloat" href="https://wa.me/919384913032" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="w-14 h-14 rounded-full bg-[#25D366] hover:brightness-110 transition text-white flex items-center justify-center shadow-lg no-underline">
+  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1120 12a8 8 0 01-8 8z"/></svg>
+</a>
+
+<script>
+  // ---------- Page loader ----------
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('pageLoader').classList.add('hide'), 300);
+  });
+
+  // ---------- Hamburger ----------
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  // ---------- Dark / Light toggle ----------
+  const themeToggle = document.getElementById('themeToggle');
+  const iconMoon = document.getElementById('iconMoon');
+  const iconSun = document.getElementById('iconSun');
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-theme');
+    const isLight = document.body.classList.contains('light-theme');
+    iconMoon.classList.toggle('hidden', isLight);
+    iconSun.classList.toggle('hidden', !isLight);
+  });
+
+  // ---------- Fade-up on scroll ----------
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  // ---------- Scroll progress bar + back to top ----------
+  const progressBar = document.getElementById('scrollProgress');
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+    backToTop.classList.toggle('show', scrollTop > 500);
+  }, { passive: true });
+
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
